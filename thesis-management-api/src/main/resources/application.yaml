@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/thesisdb?characterEncoding=UTF-8
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: create  #create 
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+    defer-datasource-initialization : true
+  sql:
+    init:
+      mode: always   #always 
+
+    
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-stacktrace: on_param   # ou always en local si tu veux
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.DispatcherServlet: DEBUG
+    org.springframework.boot.web.servlet.error: DEBUG
