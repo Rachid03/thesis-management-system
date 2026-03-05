@@ -1,0 +1,21 @@
+.dialog-title{
+  padding: 16px 24px 0 24px;
+}
+
+.dialog-content{
+  padding: 20px 24px;
+}
+
+.form-fields{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width{
+  width: 100%;
+}
+
+.dialog-actions{
+  padding: 16px 24px;
+}

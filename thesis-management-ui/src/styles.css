@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'quill/dist/quill.snow.css';
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* SUCCESS snackbar (vert) */
+.snackbar-success {
+  --mdc-snackbar-container-color: #4caf50 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+/* ERROR snackbar (rouge) */
+.snackbar-error {
+  --mdc-snackbar-container-color: #f44336 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}

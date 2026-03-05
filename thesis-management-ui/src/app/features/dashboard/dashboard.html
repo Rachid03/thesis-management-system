@@ -1,0 +1,77 @@
+<div class="dash">
+
+  <div class="kpis">
+    <mat-card class="kpi">
+      <div class="kpi-title">Total thèses</div>
+      <div class="kpi-value">{{ totalTheses }}</div>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <div class="kpi-title">Thèses soutenues</div>
+      <div class="kpi-value">{{ defendedTheses }}</div>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <div class="kpi-title">Réunions ce mois</div>
+      <div class="kpi-value">{{ meetingsThisMonth }}</div>
+    </mat-card>
+  </div>
+
+  <div class="grid">
+    <!-- 1) Thèses par an -->
+    <mat-card class="card">
+      <h3 class="card-title">Total des thèses par année</h3>
+
+      <ngx-charts-bar-vertical
+        [results]="thesesByYear"
+        [view]="view"
+        [gradient]="gradient"
+        [animations]="animations"
+        [xAxis]="showXAxis"
+        [yAxis]="showYAxis"
+        [legend]="false">
+      </ngx-charts-bar-vertical>
+    </mat-card>
+
+    <!-- 2) Soutenues vs non soutenues -->
+    <mat-card class="card">
+      <h3 class="card-title">Thèses soutenues</h3>
+
+      <ngx-charts-pie-chart
+        [results]="defendedVsOther"
+        [view]="view"
+        [gradient]="gradient"
+        [animations]="animations"
+        [legend]="showLegend">
+      </ngx-charts-pie-chart>
+    </mat-card>
+
+    <!-- 4) Répartition statuts -->
+    <mat-card class="card">
+      <h3 class="card-title">Répartition des statuts</h3>
+
+      <ngx-charts-bar-vertical
+        [results]="statusDistribution"
+        [view]="view"
+        [gradient]="gradient"
+        [animations]="animations"
+        [xAxis]="showXAxis"
+        [yAxis]="showYAxis"
+        [legend]="false">
+      </ngx-charts-bar-vertical>
+    </mat-card>
+
+    <!-- 3) Réunions -->
+    <mat-card class="card">
+      <h3 class="card-title">Prochaines réunions</h3>
+
+      <div class="list">
+        <div class="row" *ngFor="let m of upcomingMeetings">
+          <div class="date">{{ m.date }}</div>
+          <div class="title">{{ m.thesisTitle }}</div>
+          <div class="meta">Committee #{{ m.committeeId }}</div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</div>

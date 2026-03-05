@@ -1,0 +1,71 @@
+<h2 style="padding-left: 16px;" mat-dialog-title>
+  Ajouter un membre
+</h2>
+
+<div style="padding: 25px 25px 25px 25px;">
+
+  <form [formGroup]="form" class="form-fields">
+
+    <!-- Utilisateur -->
+    <mat-form-field appearance="outline" style="width:100%">
+
+      <mat-label>Utilisateur</mat-label>
+
+      <mat-select formControlName="userId">
+
+        <mat-option *ngFor="let u of users" [value]="u.id">
+          {{ u.firstName }} {{ u.lastName }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+
+    <!-- Année -->
+    <mat-form-field appearance="outline" style="width:100%">
+
+      <mat-label>Année</mat-label>
+
+      <mat-select formControlName="year">
+
+        <mat-option *ngFor="let y of years" [value]="y">
+          {{ y }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+
+    <!-- Rôle -->
+    <mat-form-field appearance="outline" style="width:100%">
+
+      <mat-label>Rôle</mat-label>
+
+      <mat-select formControlName="role">
+
+        <mat-option *ngFor="let r of roles" [value]="r">
+          {{ r }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+  </form>
+
+</div>
+
+
+<div style="padding: 10px 10px;" align="end">
+
+  <button mat-button (click)="cancel()">
+    Annuler
+  </button>
+
+  <button mat-raised-button color="primary" (click)="save()">
+    Ajouter
+  </button>
+
+</div>

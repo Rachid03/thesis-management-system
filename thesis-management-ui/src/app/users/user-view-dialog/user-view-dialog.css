@@ -1,0 +1,13 @@
+.content {
+  padding-top: 10px;
+}
+
+.row {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-weight: 600;
+  width: 120px;
+}

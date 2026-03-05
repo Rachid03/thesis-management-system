@@ -1,0 +1,28 @@
+.committee-container{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  padding:20px;
+}
+
+.info-card{
+  padding:10px;
+}
+
+.table-card{
+  padding:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:16px;
+  margin-top:10px;
+}
+
+.label{
+  font-weight:600;
+  color:#555;
+  display:block;
+  margin-bottom:4px;
+}

@@ -1,0 +1,53 @@
+<!-- ROLE SWITCHER -->
+<div style="padding:10px">
+
+  <button mat-raised-button color="primary" [matMenuTriggerFor]="roleMenu">
+    Rôle : {{ roleLabel }}
+  </button>
+
+  <mat-menu #roleMenu="matMenu">
+
+    <button mat-menu-item (click)="setRole('PUBLIC')">
+      Public
+    </button>
+
+    <button mat-menu-item (click)="setRole('DOCTORANT')">
+      Doctorant
+    </button>
+
+    <button mat-menu-item (click)="setRole('SUPERVISOR')">
+      Supervisor
+    </button>
+
+    <button mat-menu-item (click)="setRole('COMMITTEE_MEMBER')">
+      Committee Member
+    </button>
+
+    <button mat-menu-item (click)="setRole('ADMIN')">
+      Admin
+    </button>
+
+  </mat-menu>
+
+</div>
+
+
+<!-- NAVIGATION -->
+<mat-nav-list>
+
+  <a mat-list-item routerLink="/users" routerLinkActive="active">
+    <mat-icon>people</mat-icon>
+    <span style="margin-left:10px">Users</span>
+  </a>
+
+  <a mat-list-item routerLink="/theses">
+    <mat-icon>school</mat-icon>
+    <span style="margin-left:10px">Theses</span>
+  </a>
+
+  <a mat-list-item routerLink="/dashboard" routerLinkActive="active">
+    <mat-icon>dashboard</mat-icon>
+    <span style="margin-left:10px">Dashboard</span>
+  </a>
+
+</mat-nav-list>

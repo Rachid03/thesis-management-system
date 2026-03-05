@@ -1,0 +1,144 @@
+<h3>Membres du comité</h3>
+
+
+<div style="margin-bottom:10px">
+
+  <!-- Ajouter membre : Admin seulement -->
+  <button
+    mat-raised-button
+    color="primary"
+    *ngIf="can('COMMITTEE_MEMBER_ADD')"
+    (click)="openAddDialog()">
+
+    Ajouter membre
+
+  </button>
+
+</div>
+
+
+<!-- FILTRE ANNEE -->
+<mat-form-field appearance="outline">
+
+  <mat-label>Filtrer par année</mat-label>
+
+  <mat-select
+    [(ngModel)]="selectedYear"
+    (selectionChange)="loadMembers()">
+
+    <mat-option [value]="undefined">
+      Toutes les années
+    </mat-option>
+
+    <mat-option
+      *ngFor="let y of availableYears"
+      [value]="y">
+
+      {{ y }}
+
+    </mat-option>
+
+  </mat-select>
+
+</mat-form-field>
+
+
+
+<table
+  mat-table
+  [dataSource]="members"
+  matSort>
+
+
+  <!-- ID -->
+  <ng-container matColumnDef="id">
+
+    <th mat-header-cell *matHeaderCellDef>
+      ID
+    </th>
+
+    <td mat-cell *matCellDef="let m">
+      {{ m.id }}
+    </td>
+
+  </ng-container>
+
+
+  <!-- USER -->
+  <ng-container matColumnDef="user">
+
+    <th mat-header-cell *matHeaderCellDef>
+      User
+    </th>
+
+    <td mat-cell *matCellDef="let m">
+      {{ getUserName(m.userId) }}
+    </td>
+
+  </ng-container>
+
+
+  <!-- YEAR -->
+  <ng-container matColumnDef="year">
+
+    <th mat-header-cell *matHeaderCellDef>
+      Année
+    </th>
+
+    <td mat-cell *matCellDef="let m">
+      {{ m.year }}
+    </td>
+
+  </ng-container>
+
+
+  <!-- ROLE -->
+  <ng-container matColumnDef="role">
+
+    <th mat-header-cell *matHeaderCellDef>
+      Role
+    </th>
+
+    <td mat-cell *matCellDef="let m">
+      {{ m.role }}
+    </td>
+
+  </ng-container>
+
+
+  <!-- ACTION -->
+  <ng-container matColumnDef="actions">
+
+    <th mat-header-cell *matHeaderCellDef>
+      Action
+    </th>
+
+    <td mat-cell *matCellDef="let m">
+
+      <!-- Delete : Admin seulement -->
+      <button
+        mat-icon-button
+        color="warn"
+        *ngIf="can('COMMITTEE_MEMBER_ADD')"
+        (click)="deleteMember(m.id)">
+
+        <mat-icon>delete</mat-icon>
+
+      </button>
+
+    </td>
+
+  </ng-container>
+
+
+  <tr
+    mat-header-row
+    *matHeaderRowDef="displayedColumns">
+  </tr>
+
+  <tr
+    mat-row
+    *matRowDef="let row; columns: displayedColumns;">
+  </tr>
+
+</table>

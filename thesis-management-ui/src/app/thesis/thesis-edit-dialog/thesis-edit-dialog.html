@@ -1,0 +1,63 @@
+<h2 mat-dialog-title>Edit Thesis</h2>
+
+<div mat-dialog-content>
+
+<form [formGroup]="form">
+
+<mat-form-field appearance="outline">
+<mat-label>Title</mat-label>
+<input matInput formControlName="title">
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+<mat-label>Start Date</mat-label>
+<input matInput type="date" formControlName="startDate">
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+<mat-label>Expected Defense Date</mat-label>
+<input matInput type="date" formControlName="expectedDefenseDate">
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+<mat-label>Status</mat-label>
+<mat-select formControlName="status">
+<mat-option *ngFor="let s of statuses" [value]="s">
+{{ s }}
+</mat-option>
+</mat-select>
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+<mat-label>Student</mat-label>
+<mat-select formControlName="studentId">
+<mat-option *ngFor="let s of students" [value]="s.id">
+{{ s.firstName }} {{ s.lastName }}
+</mat-option>
+</mat-select>
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+<mat-label>Supervisor</mat-label>
+<mat-select formControlName="supervisorId">
+<mat-option *ngFor="let s of supervisors" [value]="s.id">
+{{ s.firstName }} {{ s.lastName }}
+</mat-option>
+</mat-select>
+</mat-form-field>
+
+</form>
+
+</div>
+
+<div mat-dialog-actions align="end">
+
+<button mat-button (click)="cancel()">
+Cancel
+</button>
+
+<button mat-raised-button color="primary" (click)="save()">
+Update
+</button>
+
+</div>

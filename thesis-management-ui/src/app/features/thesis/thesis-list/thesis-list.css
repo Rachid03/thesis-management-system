@@ -1,0 +1,84 @@
+.thesis-container {
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+}
+
+.search-container {
+  margin-bottom: 16px;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+.status-badge {
+
+  padding: 4px 10px;
+
+  border-radius: 12px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: white;
+
+}
+
+
+/* IN_PROGRESS */
+.status-in-progress {
+
+  background-color: #2196f3;
+
+}
+
+
+/* DEFENDED */
+.status-defended {
+
+  background-color: #4caf50;
+
+}
+
+
+/* ABANDONED */
+.status-abandoned {
+
+  background-color: #f44336;
+
+}
+
+
+/* PROPOSED */
+.status-proposed {
+
+  background-color: #9c27b0;
+
+}
+
+
+/* ACCEPTED */
+.status-accepted {
+
+  background-color: #00c853;
+
+}
+
+
+/* REJECTED */
+.status-rejected {
+
+  background-color: #ff9800;
+
+}

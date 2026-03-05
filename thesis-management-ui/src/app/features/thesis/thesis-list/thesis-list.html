@@ -1,0 +1,208 @@
+<div class="thesis-container">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1 class="page-title">Thesis Management</h1>
+    </div>
+
+    <!-- Add Thesis : Admin -->
+    <button mat-raised-button
+            color="primary"
+            *ngIf="can('THESIS_ADD')"
+            (click)="onAddThesis()">
+
+      <mat-icon>add</mat-icon>
+      Add Thesis
+
+    </button>
+  </div>
+
+
+  <!-- Search -->
+  <div class="search-container">
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>Search thesis</mat-label>
+
+      <input matInput
+             (keyup)="applyFilter($event)"
+             placeholder="Search by title, student, supervisor or status">
+
+      <mat-icon matSuffix>search</mat-icon>
+
+    </mat-form-field>
+
+  </div>
+
+
+  <!-- Table -->
+  <div class="table-container">
+
+    <table mat-table
+           [dataSource]="dataSource"
+           matSort
+           class="mat-elevation-z8 full-width-table">
+
+
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          ID
+        </th>
+
+        <td mat-cell *matCellDef="let thesis">
+          {{ thesis.id }}
+        </td>
+
+      </ng-container>
+
+
+      <!-- Title -->
+      <ng-container matColumnDef="title">
+
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Title
+        </th>
+
+        <td mat-cell *matCellDef="let thesis">
+          {{ thesis.title }}
+        </td>
+
+      </ng-container>
+
+
+      <!-- Student -->
+      <ng-container matColumnDef="studentName">
+
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Student
+        </th>
+
+        <td mat-cell *matCellDef="let thesis">
+          {{ thesis.studentName }}
+        </td>
+
+      </ng-container>
+
+
+      <!-- Supervisor -->
+      <ng-container matColumnDef="supervisorName">
+
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Supervisor
+        </th>
+
+        <td mat-cell *matCellDef="let thesis">
+          {{ thesis.supervisorName }}
+        </td>
+
+      </ng-container>
+
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Status
+        </th>
+
+        <td mat-cell *matCellDef="let thesis">
+
+          <span class="status-badge"
+                [ngClass]="getStatusClass(thesis.status)">
+
+            {{ thesis.status }}
+
+          </span>
+
+        </td>
+
+      </ng-container>
+
+
+      <!-- Year -->
+      <ng-container matColumnDef="currentYear">
+
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Year
+        </th>
+
+        <td mat-cell *matCellDef="let thesis">
+          {{ thesis.currentYear }}
+        </td>
+
+      </ng-container>
+
+
+      <!-- ACTIONS -->
+      <ng-container matColumnDef="actions">
+
+        <th mat-header-cell *matHeaderCellDef class="actions-header">
+          Actions
+        </th>
+
+        <td mat-cell *matCellDef="let thesis" class="actions-cell">
+
+
+          <!-- View : tout le monde -->
+          <button mat-icon-button
+                  color="primary"
+                  matTooltip="View details"
+                  (click)="onViewThesis(thesis)">
+
+            <mat-icon>visibility</mat-icon>
+
+          </button>
+
+
+          <!-- Edit : Supervisor + Admin -->
+          <button mat-icon-button
+                  color="accent"
+                  matTooltip="Edit thesis"
+                  *ngIf="can('THESIS_EDIT')"
+                  (click)="onEditThesis(thesis)">
+
+            <mat-icon>edit</mat-icon>
+
+          </button>
+
+
+          <!-- Delete : Admin -->
+          <button mat-icon-button
+                  color="warn"
+                  matTooltip="Delete thesis"
+                  *ngIf="can('THESIS_DELETE')"
+                  (click)="onDeleteThesis(thesis)">
+
+            <mat-icon>delete</mat-icon>
+
+          </button>
+
+        </td>
+
+      </ng-container>
+
+
+      <!-- HEADER -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+      <!-- ROW -->
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+
+    <!-- Pagination -->
+    <mat-paginator
+      [pageSize]="5"
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons>
+
+    </mat-paginator>
+
+  </div>
+
+</div>

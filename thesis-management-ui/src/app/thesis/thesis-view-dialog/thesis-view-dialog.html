@@ -1,0 +1,114 @@
+<h2 mat-dialog-title>
+  <mat-icon>school</mat-icon>
+  Thesis Details
+</h2>
+
+<div mat-dialog-content class="content">
+
+  <div class="row">
+    <span class="label">ID:</span>
+    <span>{{ thesis.id }}</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Title:</span>
+    <span>{{ thesis.title }}</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Status:</span>
+
+    <span class="status-badge"
+          [ngClass]="getStatusClass(thesis.status)">
+      {{ thesis.status }}
+    </span>
+
+  </div>
+
+  <div class="row">
+    <span class="label">Current Year:</span>
+    <span>{{ thesis.currentYear }}</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Start Date:</span>
+    <span>{{ thesis.startDate }}</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Expected Defense:</span>
+    <span>{{ thesis.expectedDefenseDate || '-' }}</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Student:</span>
+    <span>{{ thesis.studentName }} (ID: {{ thesis.studentId }})</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Supervisor:</span>
+    <span>{{ thesis.supervisorName }} (ID: {{ thesis.supervisorId }})</span>
+  </div>
+
+
+  <!-- COMMITTEE SUMMARY -->
+
+  <mat-divider style="margin:20px 0;"></mat-divider>
+
+  <div *ngIf="committee">
+
+    <h3>Committee Summary</h3>
+
+    <div class="row">
+      <span class="label">Members:</span>
+      <span>{{ committee.memberCount }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Meetings:</span>
+      <span>{{ committee.meetingCount }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Created:</span>
+      <span>{{ committee.createdDate }}</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div mat-dialog-actions align="end">
+
+  <!-- CREATE COMMITTEE -->
+
+  <button *ngIf="!committee"
+          mat-raised-button
+          color="primary"
+          (click)="createCommittee()">
+
+    <mat-icon>groups</mat-icon>
+    Create Committee
+
+  </button>
+
+
+  <!-- VIEW COMMITTEE -->
+
+  <button *ngIf="committee"
+          mat-stroked-button
+          color="primary"
+          (click)="openCommittee()">
+
+    <mat-icon>groups</mat-icon>
+    View Committee
+
+  </button>
+
+
+  <button mat-raised-button color="primary" mat-dialog-close>
+    Close
+  </button>
+
+</div>

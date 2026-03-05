@@ -1,0 +1,120 @@
+<div *ngIf="committee as c" class="committee-container">
+
+  <!-- COMMITTEE CARD -->
+  <mat-card class="info-card">
+
+    <mat-card-header>
+      <mat-icon mat-card-avatar>groups</mat-icon>
+      <mat-card-title>Committee Information</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content class="grid">
+
+      <div>
+        <span class="label">Committee ID</span>
+        <span>{{ c.id }}</span>
+      </div>
+
+      <div>
+        <span class="label">Created Date</span>
+        <span>{{ c.createdDate }}</span>
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+
+  <!-- THESIS CARD -->
+  <mat-card class="info-card" *ngIf="thesis">
+
+    <mat-card-header>
+      <mat-icon mat-card-avatar>school</mat-icon>
+      <mat-card-title>Thesis Information</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content class="grid">
+
+      <div>
+        <span class="label">ID</span>
+        <span>{{ thesis.id }}</span>
+      </div>
+
+      <div>
+        <span class="label">Title</span>
+        <span>{{ thesis.title }}</span>
+      </div>
+
+      <div>
+        <span class="label">Student</span>
+        <span>{{ thesis.studentName }}</span>
+      </div>
+
+      <div>
+        <span class="label">Supervisor</span>
+        <span>{{ thesis.supervisorName }}</span>
+      </div>
+
+      <div>
+        <span class="label">Status</span>
+        <span>{{ thesis.status }}</span>
+      </div>
+
+      <div>
+        <span class="label">Start Date</span>
+        <span>{{ thesis.startDate }}</span>
+      </div>
+
+      <div>
+        <span class="label">Expected Defense</span>
+        <span>{{ thesis.expectedDefenseDate }}</span>
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+
+  <!-- MEMBERS SECTION -->
+  <mat-card class="table-card">
+
+    <mat-card-header>
+      <mat-icon mat-card-avatar>group</mat-icon>
+      <mat-card-title>Committee Members</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <app-members-table
+        *ngIf="committee"
+        [committeeId]="c.id">
+      </app-members-table>
+
+    </mat-card-content>
+
+  </mat-card>
+
+
+  <!-- MEETINGS SECTION -->
+  <mat-card class="table-card">
+
+    <mat-card-header>
+      <mat-icon mat-card-avatar>event</mat-icon>
+      <mat-card-title>Committee Meetings</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <app-meetings-table
+        *ngIf="thesis"
+        [committeeId]="c.id"
+        [studentName]="thesis.studentName"
+        [supervisorName]="thesis.supervisorName"
+        [thesisTitle]="thesis.title">
+      </app-meetings-table>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

@@ -1,0 +1,23 @@
+.dash { padding: 16px; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi { padding: 14px; }
+.kpi-title { font-size: 13px; color: #555; }
+.kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(360px, 1fr));
+  gap: 12px;
+}
+.card { padding: 12px; }
+.card-title { margin: 6px 6px 10px; font-size: 15px; }
+
+.list { display: grid; gap: 10px; padding: 6px; }
+.row { display: grid; grid-template-columns: 110px 1fr 130px; gap: 10px; align-items: center; }
+.date { font-weight: 600; }
+.meta { text-align: right; color: #666; font-size: 12px; }

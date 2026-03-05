@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>
+  <mat-icon color="warn">warning</mat-icon>
+  Delete User
+</h2>
+
+<div mat-dialog-content>
+
+  Are you sure you want to delete user:
+
+  <strong>
+    {{ user.firstName }} {{ user.lastName }}
+  </strong> ?
+
+</div>
+
+<div mat-dialog-actions align="end">
+
+  <button mat-button (click)="cancel()">
+    Cancel
+  </button>
+
+  <button mat-raised-button color="warn" (click)="confirm()">
+    Delete
+  </button>
+
+</div>

@@ -1,0 +1,126 @@
+<h2 mat-dialog-title style="padding-left:20px">
+  {{ data.reportOnly ? 'Modifier le rapport' : 'Modifier la réunion' }}
+</h2>
+
+
+<div mat-dialog-content style="padding:25px">
+
+  <form [formGroup]="form" class="form-fields">
+
+    <!-- DATE -->
+    <mat-form-field
+      *ngIf="!data.reportOnly && can('MEETING_ADD')"
+      appearance="outline"
+      style="width:100%">
+
+      <mat-label>Date de réunion</mat-label>
+
+      <input
+        matInput
+        [matDatepicker]="picker"
+        formControlName="meetingDate">
+
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="picker">
+      </mat-datepicker-toggle>
+
+      <mat-datepicker #picker></mat-datepicker>
+
+    </mat-form-field>
+
+
+    <!-- REMARKS -->
+    <mat-form-field
+      *ngIf="!data.reportOnly && can('MEETING_ADD')"
+      appearance="outline"
+      style="width:100%">
+
+      <mat-label>Remarques</mat-label>
+
+      <input matInput formControlName="remarks">
+
+    </mat-form-field>
+
+
+    <!-- DECISION -->
+    <mat-form-field
+      *ngIf="!data.reportOnly && can('DECISION_EDIT')"
+      appearance="outline"
+      style="width:100%">
+
+      <mat-label>Décision</mat-label>
+
+      <input matInput formControlName="decision">
+
+    </mat-form-field>
+
+
+    <!-- REPORT -->
+    <div
+      *ngIf="data.reportOnly && can('MEETINGS_VIEW')"
+      style="margin-top:15px; height:70vh">
+
+      <label style="font-weight:500;margin-bottom:6px;display:block">
+        Rapport
+      </label>
+
+      <quill-editor
+        formControlName="reportPath"
+        *ngIf="can('DECISION_EDIT')"
+        style="height:100%; width:100%">
+      </quill-editor>
+
+      <!-- lecture seule -->
+      <div
+        *ngIf="!can('DECISION_EDIT')"
+        style="border:1px solid #ccc;padding:10px;height:100%;overflow:auto">
+
+        <div [innerHTML]="form.value.reportPath"></div>
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>
+
+
+
+<div mat-dialog-actions align="end">
+
+  <!-- PRINT PDF -->
+  <button
+    mat-button
+    *ngIf="form.value.reportPath && can('MEETINGS_VIEW')"
+    (click)="downloadPdf()">
+
+    Imprimer PDF
+
+  </button>
+
+
+  <!-- CANCEL -->
+  <button
+    mat-button
+    *ngIf="can('MEETINGS_VIEW')"
+    (click)="cancel()">
+
+    Annuler
+
+  </button>
+
+
+  <!-- SAVE -->
+  <button
+    mat-raised-button
+    color="primary"
+    *ngIf="can('DECISION_EDIT')"
+    (click)="save()">
+
+    Enregistrer
+
+  </button>
+
+</div>

@@ -1,0 +1,31 @@
+.content {
+  padding-top: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-weight: 600;
+  width: 140px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+}
+
+/* Colors */
+.status-in-progress { background-color: #2196f3; }
+.status-defended { background-color: #4caf50; }
+.status-abandoned { background-color: #f44336; }
+.status-proposed { background-color: #9c27b0; }
+.status-accepted { background-color: #00c853; }
+.status-rejected { background-color: #ff9800; }
